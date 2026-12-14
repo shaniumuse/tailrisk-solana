@@ -1,0 +1,1 @@
+{"description":"TailRisk — Solana long-tail position sizer, risk desk, backtester and paper trader powered by CoinGecko onchain data.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"tailrisk","scripts":{"start":"node server.js","test":"node --test test/risk.test.js"},"version":"0.1.0"}

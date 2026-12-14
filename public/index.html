@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TailRisk — Solana Long-Tail Position Sizer & Risk Desk</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div>
+    <h1>TailRisk</h1>
+    <p class="tag">Size Solana long-tail trades by risk budget and pool liquidity — not by vibes.</p>
+  </div>
+  <div class="meta">
+    <div id="source">Loading data source…</div>
+    <div id="fetched"></div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row between">
+      <h2>1 · Pick a Solana pool</h2>
+      <div class="seg">
+        <button id="tabTrending" class="active">Trending</button>
+        <button id="tabNew">New pools</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table id="poolTable">
+        <thead><tr><th>Pool</th><th>Price</th><th>24h</th><th>Reserve</th><th>Vol 24h</th><th>Age</th><th>Risk*</th></tr></thead>
+        <tbody><tr><td colspan="7">Loading live pools…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">* Risk is TailRisk's own score computed from CoinGecko onchain data (liquidity, turnover, volatility, age, flow). It is not a CoinGecko field.</p>
+  </section>
+
+  <section class="card" id="detailCard" hidden>
+    <h2>2 · Pool detail & risk breakdown</h2>
+    <div id="poolDetail"></div>
+    <canvas id="chart" width="920" height="260"></canvas>
+    <div id="riskParts"></div>
+    <div id="tokenInfo"></div>
+  </section>
+
+  <section class="card" id="sizerCard" hidden>
+    <h2>3 · Position sizer (risk budget × liquidity cap)</h2>
+    <div class="grid">
+      <label>Capital (USD)<input id="inCapital" type="number" value="1000" min="1"></label>
+      <label>Risk per trade (%)<input id="inRisk" type="number" value="1" step="0.1" min="0.1"></label>
+      <label>Stop distance (%)<input id="inStop" type="number" value="15" step="1" min="1"></label>
+      <label>Max price impact (%)<input id="inImpact" type="number" value="2" step="0.5" min="0.1"></label>
+      <label>Pool fee (bps)<input id="inFee" type="number" value="25" step="5" min="0"></label>
+    </div>
+    <div id="sizerOut" class="out"></div>
+  </section>
+
+  <section class="card" id="backtestCard" hidden>
+    <h2>4 · Backtest on real pool history (fees + slippage included)</h2>
+    <div class="grid">
+      <label>Strategy
+        <select id="btStrategy"><option value="sma">SMA crossover</option><option value="rsi">RSI mean-reversion</option></select>
+      </label>
+      <label>Capital (USD)<input id="btCapital" type="number" value="1000"></label>
+      <label>Position (% of capital)<input id="btPos" type="number" value="50"></label>
+      <label>Fee (bps)<input id="btFee" type="number" value="25"></label>
+    </div>
+    <button id="btRun" class="primary">Run backtest (14 days hourly)</button>
+    <div id="btOut" class="out"></div>
+    <canvas id="equity" width="920" height="220"></canvas>
+  </section>
+
+  <section class="card" id="paperCard" hidden>
+    <h2>5 · Paper trade (no real funds)</h2>
+    <div class="row">
+      <label>Amount (USD)<input id="paperAmt" type="number" value="100"></label>
+      <button id="paperBuy" class="primary">Paper buy at live price</button>
+      <button id="paperReset">Reset</button>
+    </div>
+    <div id="paperOut" class="out"></div>
+  </section>
+
+  <section class="card">
+    <h2>6 · Solana wallet check (read-only)</h2>
+    <div class="row">
+      <input id="walletAddr" type="text" placeholder="Paste a Solana wallet address" size="52">
+      <button id="walletBtn" class="primary">Check wallet</button>
+    </div>
+    <div id="walletOut" class="out"></div>
+    <p class="note">Read-only via Solana RPC. TailRisk never asks for keys or signatures.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">CoinGecko API</a> (onchain data via GeckoTerminal). Scores, sizing and backtests are TailRisk calculations. Paper trading only — not financial advice.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
