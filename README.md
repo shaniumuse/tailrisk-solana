@@ -79,3 +79,5 @@ TailRisk was built from scratch during the Long Tail build window (December 2026
 - Price impact uses a constant-product approximation with the quote side estimated as half the pool reserve; concentrated-liquidity pools (Orca Whirlpools, Raydium CLMM) will differ in detail.
 - Backtests use hourly candles and a fixed reserve snapshot; they show rule behavior under stated assumptions, not future performance.
 - Paper trading only. TailRisk never requests keys, signatures, or real funds.
+
+*Market data by [CoinGecko](https://www.coingecko.com) and [GeckoTerminal](https://www.geckoterminal.com) (CoinGecko's onchain DEX API).*
